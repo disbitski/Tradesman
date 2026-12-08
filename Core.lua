@@ -1,5 +1,5 @@
 --[[
-  Tradesman 1.1.0  —  for WoW: Forever
+  Tradesman 1.2.0  —  for WoW: Forever
   Knows which of your items still level your professions.
 
   * Bag items that are a reagent of a recipe you know and that would still give
@@ -25,7 +25,7 @@
 local ADDON, T = ...
 Tradesman = T -- for /dump and other addons
 
-T.VERSION = "1.1.0"
+T.VERSION = "1.2.0"
 T.PURPLE = { 0.70, 0.30, 1.00 } -- primary professions
 T.BLUE   = { 0.20, 0.60, 1.00 } -- Cooking, Fishing, First Aid
 T.GOLD   = { 1.00, 0.76, 0.10 } -- one of your alts would get a point
@@ -65,6 +65,7 @@ local DEFAULTS = {
 	alts      = true,  -- tooltip: list alts that would get a point
 	altBorders = true, -- gold border when only an alt would get a point
 	altsAll   = false, -- count every character, not just ones you can mail to
+	privacy   = false, -- hide character names (screenshots, streaming)
 }
 
 local DIFF = { OPTIMAL = 0, MEDIUM = 1, EASY = 2, TRIVIAL = 3 }
@@ -471,6 +472,7 @@ local function Help()
 	print("  /tradesman alts borders  — toggle gold borders for items only an alt can use")
 	print("  /tradesman alts all  — count every character, not just ones you can mail to")
 	print("  /tradesman forget <name>  — remove a deleted character")
+	print("  /tradesman privacy  — hide character names (bag titles, tooltips) for screenshots")
 	print("  /tradesman status")
 end
 
@@ -484,7 +486,7 @@ end
 
 local function ClassName(c)
 	local color = c.class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[c.class]
-	local name = c.name or "?"
+	local name = T.DisplayName and T.DisplayName(c) or c.name or "?"
 	return color and color.colorStr and ("|c" .. color.colorStr .. name .. "|r") or name
 end
 T.ClassName = ClassName
@@ -592,6 +594,9 @@ SlashCmdList.TRADESMAN = function(msg)
 		end
 	elseif cmd == "forget" then
 		Forget(arg)
+	elseif cmd == "privacy" then
+		T.SetPrivacy(not db.privacy)
+		T.Print("privacy mode " .. OnOff(db.privacy) .. (db.privacy and " — character names hidden in bag titles and tooltips" or ""))
 	elseif cmd == "status" then
 		Status()
 	else

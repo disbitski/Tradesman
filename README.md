@@ -65,6 +65,7 @@ Holding raw materials doesn't level a gathering profession. Copper Ore only coun
 | `/tradesman alts borders` | Turns the gold alt borders on or off |
 | `/tradesman alts all` | Counts every character, not just the ones you can mail to |
 | `/tradesman forget <name>` | Removes a deleted character (e.g. `/tradesman forget Name Surname`) |
+| `/tradesman privacy` | Privacy mode for screenshots and streaming: Baganator's "Name's Bags" and "Name's Bank" titles read just "Bags" and "Bank", and character names in item tooltips (Tradesman's alt lines and Syndicator's inventory lines) show the class instead |
 
 ## Updating the recipe data
 

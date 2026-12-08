@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0
+- **Privacy mode** (`/tradesman privacy`) for screenshots and streaming. Baganator's bag and bank titles drop your character name ("Bags", "Bank"), and character names in item tooltips (Tradesman's alt lines and Syndicator's inventory lines) are replaced by the character's class. Baganator's own files are left untouched, so its updates don't undo this.
+
 ## 1.1.0
 - **Alt tracking:** every character you log in on is remembered: professions, skill and known recipes. At login, Tradesman also checks every recipe of your professions, so opening the windows is no longer needed for alts to see them.
 - Gold border on items that only one of your alts would get a skill point from.
