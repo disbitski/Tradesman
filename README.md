@@ -8,6 +8,21 @@
 
 ---
 
+## Screenshots
+
+### Your bags at a glance
+*Purple: reagents that still give a Blacksmithing or Mining point. Blue: the same for Cooking and First Aid. The green rims are the game's own quality borders.*
+
+![Bags with Tradesman borders](docs/bags.png)
+
+### Tooltips
+| Copper Bar | Linen Cloth | Malachite |
+|---|---|---|
+| ![Copper Bar tooltip](docs/tooltip-copper-bar.png) | ![Linen Cloth tooltip](docs/tooltip-linen-cloth.png) | ![Malachite tooltip](docs/tooltip-malachite.png) |
+| Blacksmithing recipes that give a point are purple, with orange levels as in the profession window. Mining's Lodestone has gone grey, Smelt Bronze isn't learned yet, and the bars are *Made by Mining*. | Purple for Blacksmithing, blue for First Aid. Other professions are listed dimmed, and Shift shows the rest. | Recipes you know versus recipes you haven't learned yet. |
+
+*Taken in privacy mode (`/tradesman privacy`), so character names show as their class.*
+
 ## Features
 
 - **Purple borders** on bag items that are a reagent of a recipe you know **and** that would still give you a skill point in one of your main professions (Blacksmithing, Mining, Tailoring...).

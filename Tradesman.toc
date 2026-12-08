@@ -2,7 +2,7 @@
 ## Title: |cffb34dffTrades|r|cff3399ffman|r
 ## Notes: Purple borders on bag items that still level your professions (blue for Cooking, Fishing and First Aid), and every item tooltip lists the professions and recipes that use it, with their levels. Gold borders and tooltip lines show what your alts can use. Type /tradesman.
 ## Author: Dave
-## Version: 1.2.0
+## Version: 1.2.1
 ## IconTexture: Interface\Icons\Trade_BlackSmithing
 ## SavedVariables: TradesmanDB
 ## OptionalDeps: Baganator

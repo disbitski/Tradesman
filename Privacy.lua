@@ -74,13 +74,30 @@ local function TitleFontString(frame)
 	return frame.TitleContainer and frame.TitleContainer.TitleText or frame.TitleText
 end
 
+-- "Name Surname's Bags" -> "Bags": the name, and the words tying it to the rest,
+-- are cut out of Baganator's own (localized) title.
+local function StripName(text)
+	for _, entry in ipairs(Names()) do
+		if text:find(entry[1], 1, true) then
+			text = text:gsub(Escape(entry[1]), "")
+		end
+	end
+	text = strtrim(text)
+	text = text:gsub("^'s%s+", "")       -- "'s Bags"
+	text = text:gsub("%s+de$", "")       -- "Sacs de"
+	text = text:gsub("^%-%s*", ""):gsub("%s*%-$", "") -- "- сумки"
+	text = strtrim(text)
+	if text == "" then return nil end
+	return text:sub(1, 1):upper() .. text:sub(2)
+end
+
 local function ApplyTitle(frame)
 	local info = titled[frame]
 	local fs = info and info.raw and TitleFontString(frame)
 	if not fs then return end
 	local text = info.raw
 	if T.db.privacy and HasName(text) then
-		text = info.tag == "bank" and (BANK or "Bank") or (BAGSLOTTEXT or "Bags")
+		text = StripName(text) or (info.tag == "bank" and (BANK or "Bank") or "Bags")
 	end
 	fs:SetText(text)
 end

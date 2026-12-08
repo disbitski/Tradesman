@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+- Privacy mode: the Baganator bag title reads "Bags" (it read "Bag Slots"). The name is now cut out of Baganator's own title instead of being replaced with the game's text.
+- README: screenshots.
+
 ## 1.2.0
 - **Privacy mode** (`/tradesman privacy`) for screenshots and streaming. Baganator's bag and bank titles drop your character name ("Bags", "Bank"), and character names in item tooltips (Tradesman's alt lines and Syndicator's inventory lines) are replaced by the character's class. Baganator's own files are left untouched, so its updates don't undo this.
 

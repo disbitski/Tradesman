@@ -1,5 +1,5 @@
 --[[
-  Tradesman 1.2.0  —  for WoW: Forever
+  Tradesman 1.2.1  —  for WoW: Forever
   Knows which of your items still level your professions.
 
   * Bag items that are a reagent of a recipe you know and that would still give
@@ -25,7 +25,7 @@
 local ADDON, T = ...
 Tradesman = T -- for /dump and other addons
 
-T.VERSION = "1.2.0"
+T.VERSION = "1.2.1"
 T.PURPLE = { 0.70, 0.30, 1.00 } -- primary professions
 T.BLUE   = { 0.20, 0.60, 1.00 } -- Cooking, Fishing, First Aid
 T.GOLD   = { 1.00, 0.76, 0.10 } -- one of your alts would get a point
