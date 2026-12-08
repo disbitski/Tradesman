@@ -595,6 +595,9 @@ SlashCmdList.TRADESMAN = function(msg)
 	elseif cmd == "forget" then
 		Forget(arg)
 	elseif cmd == "privacy" then
+		if not T.SetPrivacy then
+			return T.Print("privacy mode is a new file: exit and restart the game once (/reload isn't enough).")
+		end
 		T.SetPrivacy(not db.privacy)
 		T.Print("privacy mode " .. OnOff(db.privacy) .. (db.privacy and " — character names hidden in bag titles and tooltips" or ""))
 	elseif cmd == "status" then
